@@ -1,5 +1,37 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/NQAhGThK)
-# 2do Parcial de Objetos II
+# 📝 Resolución - 2do Parcial de Objetos II: Sistema de Alertas
+
+Este repositorio contiene mi solución al segundo parcial de Programación Orientada a Objetos II. La solución modela un **Sistema de Alertas** para una Central de Monitoreo utilizando principios sólidos de diseño, polimorfismo y patrones de diseño.
+
+## 🏗️ Arquitectura y Diseño de la Solución
+
+Para resolver los requerimientos planteados, se evitó la lógica acoplada implementando los siguientes patrones de diseño:
+
+### 1. Patrón Observer (Observador)
+- **Sujeto Observable (`Central`):** Es la central de monitoreo. Mantiene un registro dinámico de las entidades receptoras (`agregarObserver`, `quitarObserver`). Al recibir una nueva alerta válida mediante `emitirAlerta()`, esta notifica automáticamente a todas las entidades suscriptas.
+- **Observadores (`Entidad`):** Representan a hospitales, bomberos, etc. Al ser notificadas por la central, registran la alerta recibida para su posterior análisis.
+
+### 2. Patrón Strategy (Estrategia)
+Cada entidad debe calcular su nivel de **riesgo**, el cual puede variar dinámicamente. Para evitar múltiples `if/else` y permitir un diseño fuertemente cohesivo y extensible, se extrajo el cálculo del riesgo a una jerarquía polimórfica (Estrategias de comportamiento):
+- `RiesgoCritico` (Comportamiento por defecto): Toma la última alerta o retorna máximo riesgo si fue crítica.
+- `Promedio`: Calcula el promedio histórico de alertas recibidas.
+- `Acumulativo`: Suma los niveles de todas las alertas críticas.
+
+De esta manera, la `Entidad` delega el cálculo de riesgo a su comportamiento actual, el cual puede modificarse en tiempo de ejecución utilizando `setComportamientoActual(Comportamiento nuevoComportamiento)`.
+
+## ✅ Testing y Cobertura
+
+La solución incluye una suite de pruebas automatizadas construida con **JUnit 5** (`CentralTest.java`) que cubre en su totalidad los escenarios exigidos:
+- Verificación de recepción de alertas y cálculo correcto de riesgo inicial (Test 1).
+- Alteración dinámica del comportamiento en tiempo de ejecución y actualización del riesgo (Test 2).
+- Desuscripción de entidades y control estadístico del total de notificaciones enviadas (Test 3).
+- Manejo correcto de excepciones `RuntimeException` para validaciones de niveles fuera del rango (Test 4).
+
+---
+
+<details>
+<summary>📄 Ver Enunciado Original del Parcial</summary>
+
+[!Review Assignment Due Date](https://classroom.github.com/a/NQAhGThK)
 
 ## Consideraciones Iniciales
 
@@ -115,3 +147,5 @@ La entidad debe tener la capacidad de responder:
 - Inventar algun comportamiento de Riesgo que maneje algun tipo de estado interno.
 - La alerta de mayor nivel, si hay 2 con el mismo nivel debe responder la primera que ocurrio.
 - Agregar un nuevo comportamiento donde el calculo de riesgo incluya otro atributo propio para el cálculo.
+
+</details>
